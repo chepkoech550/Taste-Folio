@@ -1,8 +1,8 @@
-# Taste Folio
+# Pawak
 
-Taste Folio helps independent professionals earn extra income from their skills and helps buyers with limited budgets find skilled help for a defined task. Professionals publish a shareable pitch with work samples and up to three offers. Buyers can pay for an existing offer or post a brief, select a professional and agree on the scope and price of up to three milestones.
+Pawak is a personal business platform for independent professionals. Create a shareable business page, demonstrate your work, advertise services and rates, and transact directly with clients. The existing MVP supports portfolios, direct enquiries, Lightning invoices, payment details, and milestone-based work requests. Product sales and verified reviews are planned, not yet implemented.
 
-Built by **Viola Kipkorir** for the Satoshi Sister Circle Sovereign Stack Hackathon.
+Built by **Viola Kipkorir**. Originally launched as Taste Folio for the Satoshi Sister Circle Sovereign Stack Hackathon. Pawak is its next product chapter.
 
 **[Try the live app](https://taste-folio.violakorir24.workers.dev/) · [Demo guide](docs/DEMO.md) · [Architecture](docs/ARCHITECTURE.md)**
 
@@ -28,7 +28,7 @@ The paid-work flow covers buyer briefs, applications, milestone agreements, priv
 
 ## Current status
 
-Updated 18 November 2026. This is a hackathon MVP in active development.
+Updated 18 November 2026. The original MVP is in active development. The next product direction is a practical personal business platform.
 
 | Area | Current evidence |
 | --- | --- |

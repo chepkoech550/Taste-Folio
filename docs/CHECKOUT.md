@@ -18,7 +18,7 @@ never create invoices. The editor preview shows a disabled payment button.
 
 No buyer account is required. The button creates an unpaid invoice and displays
 the published offer, seller, Flash destination, USD price, QR and wallet link.
-The payer confirms the actual Bitcoin payment in their own wallet. Taste Folio
+The payer confirms the actual Bitcoin payment in their own wallet. Pawak
 never calls a payment-send operation. It checks the saved invoice through Flash
 and displays Paid only for PAID. Other supported states are PENDING and EXPIRED.
 Failed status queries do not confirm payment. A paid receipt remains paid.

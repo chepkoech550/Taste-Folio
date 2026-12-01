@@ -19,7 +19,7 @@ The QR opens the portfolio. A pitch leads with offers and offer-specific Enquire
 Leave a tip expands the receiving details; the visitor chooses an amount and pays
 in their wallet. An offer enquiry opens the professional's email or WhatsApp contact.
 Share this pitch keeps copy, QR and print actions together in one collapsed menu.
-Taste Folio does not create a payment prompt, process a tip or confirm payment.
+Pawak does not create a payment prompt, process a tip or confirm payment.
 Flash checkout remains a separate pending integration.
 
 ## Printing

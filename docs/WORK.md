@@ -13,9 +13,9 @@
 5. For a delivery milestone, the professional submits a note and optional HTTPS
    evidence link. The buyer approves it or requests changes. A booking milestone
    becomes payable when the professional accepts the work.
-6. The buyer chooses Pay with Lightning. Taste creates an invoice for the agreed
+6. The buyer chooses Pay with Lightning. Pawak creates an invoice for the agreed
    amount and recipient. The buyer pays from their own wallet. Flash confirms
-   PAID; Taste then marks the milestone paid. All paid milestones close the work.
+   PAID; Pawak then marks the milestone paid. All paid milestones close the work.
 
 The same account can hire or earn. My work shows hiring, applications and selected
 work. One-milestone opportunities cover small bounties without another product area.
@@ -33,7 +33,7 @@ Client-supplied prices, recipients and manual paid claims never authorize paymen
 
 ## Payment and agreement boundaries
 
-Approval and payment are separate states. Taste never sends money, holds a balance
+Approval and payment are separate states. Pawak never sends money, holds a balance
 or calls a payout operation. Clients pay Bitcoin over Lightning; professionals
 receive USD in Flash. There is no escrow or automatic release on approval.
 Work is not guaranteed to be delivered or paid. Participants should agree details

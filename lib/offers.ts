@@ -12,7 +12,7 @@ export function matchesNeed(p:Portfolio,query:string){
  return query.toLowerCase().trim().split(/\s+/).filter(Boolean).every(word=>text.includes(word));
 }
 export function enquiryLink(p:Portfolio,title?:string){
- const message=`Hi ${p.name}, I saw your Taste Folio pitch${title?` and I'm interested in ${title}`:" and I'd like to discuss working together"}.`;
+ const message=`Hi ${p.name}, I saw your Pawak pitch${title?` and I'm interested in ${title}`:" and I'd like to discuss working together"}.`;
  if(p.phone)return `https://wa.me/${p.phone}?text=${encodeURIComponent(message)}`;
  if(p.email)return `mailto:${p.email}?subject=${encodeURIComponent(title?'Enquiry: '+title:'Let’s work together')}&body=${encodeURIComponent(message)}`;
  return '';

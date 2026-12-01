@@ -2,7 +2,7 @@
 
 ## The story
 
-Taste helps people get paid for their skills. A professional shows what they can
+Pawak helps people get paid for their skills. A professional shows what they can
 deliver; a buyer offers paid work; both agree a clear outcome and milestones.
 Lightning provides a direct payment path, with USD received in Flash.
 

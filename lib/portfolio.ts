@@ -4,8 +4,8 @@ import {usdCents,flashUsername} from './checkout-contract.mjs';
 const short=z.string().trim().max(160).default('');
 const paragraph=z.string().trim().max(2000).default('');
 const web=z.string().trim().max(500).refine(v=>!v||/^https:\/\//i.test(v)&&(()=>{try{const u=new URL(v);return !!u.hostname&&!u.username&&!u.password}catch{return false}})(),'Use a full https:// link').default('');
-const image=z.string().refine(v=>!v||/^\/api\/media\/[a-f0-9-]{36}$/.test(v),'Upload an image through Taste Folio').default('');
-const photo=z.string().regex(/^\/api\/media\/[a-f0-9-]{36}$/, 'Upload an image through Taste Folio');
+const image=z.string().refine(v=>!v||/^\/api\/media\/[a-f0-9-]{36}$/.test(v),'Upload an image through Pawak').default('');
+const photo=z.string().regex(/^\/api\/media\/[a-f0-9-]{36}$/, 'Upload an image through Pawak');
 export const OFFER_PHOTO_LIMIT=3;
 export const PROJECT_PHOTO_LIMIT=2;
 export function projectPhotos(project:{image?:string;images?:string[]}):string[]{

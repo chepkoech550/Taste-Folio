@@ -8,7 +8,7 @@ Payers use Bitcoin Lightning; recipients receive a USD balance. This is not USDT
 
 A client opens a professional's published portfolio, agrees the scope and amount,
 requests a Lightning invoice credited to that professional's USD Cash Wallet, pays in
-their own wallet, and sees receipt confirmed by Flash. Taste Folio does not
+their own wallet, and sees receipt confirmed by Flash. Pawak does not
 receive payments into a shared platform wallet.
 
 ## Verified schema
@@ -88,7 +88,7 @@ The private `/settings/flash` page now calls an authenticated POST diagnostic at
 `/api/flash/connection`, which reads `FLASH_API_URL` and `FLASH_API_KEY`. It sends
 only a wallet-read query, returns a generic status and never exposes account data
 or provider error bodies. It requires an exact same-origin Origin header.
-All signed-in Taste Folio users can run this shared deployment connection check;
+All signed-in Pawak users can run this shared deployment connection check;
 it does not link their individual Flash accounts. Only the two official endpoint
 URLs are allowed, redirects are disabled and requests time out after 20 seconds. Redirects use manual mode and all 3xx responses are rejected without forwarding credentials. Workers does not support redirect:error; the original diagnostic used that unsupported option and failed before contacting Flash. The configured-key integration test now runs the outbound request through the real Workers runtime to prevent that regression.
 A successful check verifies wallet-read access only, not Bitcoin invoice support.
@@ -96,7 +96,7 @@ The query may require additional read permissions depending on Flash's scope map
 not in portfolio fields, GitHub or chat.
 
 Client tipping means a client pays an invoice from their own wallet. Sending
-rewards or tips from Taste Folio through `lnInvoicePaymentSend` spends from a
+rewards or tips from Pawak through `lnInvoicePaymentSend` spends from a
 funded account controlled by that key. That is a separate payout and funding
 flow. No payout endpoint is currently implemented.
 
