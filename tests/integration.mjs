@@ -105,10 +105,10 @@ try{
  p={...p,acceptTips:true,lightning:'artist@example.test'};p.projects[0].link='https://example.com/performance';
  assert.equal((await call('/api/portfolio','POST',{profile:p,action:'publish'},identity)).r.status,200);
  const performerPage=await mf.dispatchFetch(root+'/p/'+slug);const performerHtml=await performerPage.text();assert(performerHtml.includes('Leave a tip'));assert(performerHtml.includes('Enquire'));assert(performerHtml.includes('Enquiry%3A%20Office%20plant%20consultation'));assert(performerHtml.includes('https://example.com/performance'));assert(performerHtml.includes('QR code &amp; business card'));
- const performerCard=await mf.dispatchFetch(root+'/p/'+slug+'/card');const cardHtml=await performerCard.text();assert.equal(performerCard.status,200);assert(cardHtml.includes('Offers · Tips · Enquiries'));assert(cardHtml.includes('https://taste-folio.violakorir24.workers.dev/p/'+slug));assert(!cardHtml.includes('artist@example.test'));
+ const performerCard=await mf.dispatchFetch(root+'/p/'+slug+'/card');const cardHtml=await performerCard.text();assert.equal(performerCard.status,200);assert(cardHtml.includes('Offers · Tips · Enquiries'));assert(cardHtml.includes('Pawak'));assert(cardHtml.includes('https://taste-folio.violakorir24.workers.dev/p/'+slug));assert(!cardHtml.includes('artist@example.test'));
  assert.equal((await call('/api/portfolio','POST',{profile:{...p,projects:[{...p.projects[0],link:'javascript:alert(1)'}]},action:'draft'},identity)).r.status,400);
  assert(performerHtml.indexOf('What I can do for you')<performerHtml.indexOf('Work behind the offer'));
- const home=await mf.dispatchFetch(root+'/');const homeHtml=await home.text();assert(homeHtml.includes('Get paid'));assert(homeHtml.includes('Office plant consultation'));
+ const home=await mf.dispatchFetch(root+'/');const homeHtml=await home.text();assert(homeHtml.includes('Get paid'));assert(homeHtml.includes('Pawak'));assert(homeHtml.includes('Create your business page'));assert(homeHtml.includes('Office plant consultation'));
  assert.equal((await call('/api/portfolio','POST',{profile:{...p,offers:[]},action:'publish'},identity)).r.status,400);
  assert.equal((await call('/api/portfolio','POST',{profile:{...p,offers:Array.from({length:4},(_,i)=>({...p.offers[0],id:'offer-'+i}))},action:'draft'},identity)).r.status,400);
  assert.equal((await call('/api/portfolio','POST',{profile:{...p,offers:[{...p.offers[0],description:''}]},action:'publish'},identity)).r.status,400);

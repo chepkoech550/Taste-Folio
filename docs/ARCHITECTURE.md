@@ -2,7 +2,7 @@
 
 ## Runtime and data
 
-Taste Folio uses React and Vinext on a standalone Cloudflare Worker. It began from
+Pawak uses React and Vinext on a standalone Cloudflare Worker. It began from
 the Sites starter; the current GitHub deployment is connected to Cloudflare.
 The original private Sites preview has a separate source and authentication gateway.
 

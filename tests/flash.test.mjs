@@ -75,7 +75,7 @@ test('private invoice verifies recipient, creates once and queries provider stat
     if (query.includes('TasteFolioInvoiceRecipient')) return Response.json({ data: prepared });
     if (query.includes('mutation')) {
       creates++;
-      assert.deepEqual(variables.input, { walletId: 'recipient-btc', amount: 21, expiresIn: 10, memo: 'Taste Folio private invoice test' });
+      assert.deepEqual(variables.input, { walletId: 'recipient-btc', amount: 21, expiresIn: 10, memo: 'Pawak private invoice test' });
       return Response.json({ data: { lnInvoiceCreate: { errors: [], invoice: { paymentRequest: 'lnbc210n1fixture', satoshis: 21 } } } });
     }
     assert.equal(variables.input.paymentRequest, 'lnbc210n1fixture');
@@ -147,7 +147,7 @@ test('USD test uses 100 cents, a verified USD wallet and five-minute expiry with
     }
     if (query.includes('mutation')) {
       creates++; assert(query.includes('lnUsdInvoiceCreateOnBehalfOfRecipient')); assert(!query.includes('lnInvoiceCreate('));
-      assert.deepEqual(variables.input, { recipientWalletId: 'cash-wallet', amount: 100, expiresIn: 5, memo: 'Taste Folio private USD invoice test' });
+      assert.deepEqual(variables.input, { recipientWalletId: 'cash-wallet', amount: 100, expiresIn: 5, memo: 'Pawak private USD invoice test' });
       return Response.json({ data: { lnUsdInvoiceCreateOnBehalfOfRecipient: { errors: [], invoice: { paymentRequest: 'lnbc10u1fixture', satoshis: null } } } });
     }
     assert.equal(variables.input.paymentRequest, 'lnbc10u1fixture');

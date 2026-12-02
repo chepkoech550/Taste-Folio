@@ -1,7 +1,14 @@
-# Get paid for your skills
+# Pawak product direction
 
-Taste connects people who can deliver with people who need work done. The public
-headline is **Get paid for your skills.** Maroon and gold remain the visual identity.
+Pawak is a personal business platform for independent professionals. Each user gets a shareable page to showcase work, advertise services and rates, and connect directly with clients. The product should be useful even without marketplace activity. Maroon and gold remain the visual identity.
+
+## Product priorities
+
+1. Make the personal business page easy to create, publish and share.
+2. Support direct sales and client enquiries, using transparent prices and payment details.
+3. Build professional reputation through trustworthy completed-work evidence and verified customer reviews.
+
+Product listings, automated M-Pesa checkout and verified reviews are future work; they are not presented as available features. Every new feature should save time, help users earn or establish trust.
 
 ## Two paths to work
 
@@ -44,5 +51,5 @@ and asset tables are preserved. No new runtime secrets are needed.
 
 Chat, scheduling, rankings, automated matching, separate employer/seller accounts,
 speculative contests, imported Nostr feeds, escrow, refunds, platform payouts and
-independent credential verification. Taste facilitates agreement and payment;
+independent credential verification. Pawak facilitates agreement and payment;
 it does not guarantee delivery, payment or employment.
