@@ -73,3 +73,5 @@ header nav a[aria-current="page"] {
 }
 .photo-thumbnails li { display: grid; gap: 4px; width: 96px; }
 .photo-thumbnails img { width: 96px; height: 72px; object-fit: cover; border-radius: 6px; }
+
+.order-request{width:100%}.order-form{display:grid;gap:10px;margin-top:12px}.order-form label{display:grid;gap:4px;font-weight:600}.order-form input,.order-form textarea{width:100%;min-width:0}.order-form textarea{min-height:80px}.order-form p{font-size:13px}

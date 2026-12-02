@@ -110,7 +110,7 @@ try{
  assert(performerHtml.indexOf('What I can do for you')<performerHtml.indexOf('Work behind the offer'));
  const home=await mf.dispatchFetch(root+'/');const homeHtml=await home.text();assert(homeHtml.includes('Get paid'));assert(homeHtml.includes('Pawak'));assert(homeHtml.includes('Create your business page'));assert(homeHtml.includes('Office plant consultation'));
  assert.equal((await call('/api/portfolio','POST',{profile:{...p,offers:[]},action:'publish'},identity)).r.status,400);
- assert.equal((await call('/api/portfolio','POST',{profile:{...p,offers:Array.from({length:4},(_,i)=>({...p.offers[0],id:'offer-'+i}))},action:'draft'},identity)).r.status,400);
+ assert.equal((await call('/api/portfolio','POST',{profile:{...p,offers:Array.from({length:13},(_,i)=>({...p.offers[0],id:'offer-'+i}))},action:'draft'},identity)).r.status,400);
  assert.equal((await call('/api/portfolio','POST',{profile:{...p,offers:[{...p.offers[0],description:''}]},action:'publish'},identity)).r.status,400);
  const legacy={...p,bio:'My legacy pitch. '+'Plant styling. '.repeat(50),offers:undefined,service:'Legacy plant offer',rate:'KSh 2,000',avatar:'',projects:p.projects.map(w=>({...w,image:''}))};
  const legacySaved=await call('/api/portfolio','POST',{profile:legacy,action:'publish'},{Cookie:'__Host-tf-access=qa-legacy'});assert.equal(legacySaved.r.status,200,JSON.stringify(legacySaved.value));
@@ -172,6 +172,20 @@ try{
  // Paid opportunities: role boundaries, agreement, private delivery and real provider state.
  await call('/api/portfolio','POST',{profile:checkoutProfile,action:'publish'},identity);
  const buyer={...otherIdentity,Origin:root},seller={...identity,Origin:root},stranger={Cookie:'__Host-tf-access=qa-stranger',Origin:root};
+ const product={id:'plant-product',title:'Potted ZZ plant',description:'A healthy plant in a pot.',price:'',kind:'product',kesPrice:'2500'};
+ assert.equal((await call('/api/portfolio','POST',{profile:{...checkoutProfile,offers:[...checkoutProfile.offers,product]},action:'publish'},seller)).r.status,200);
+ const orderBody={slug:checkoutSlug,offerId:product.id,quantity:2,note:'Delivery in Ruiru',phone:'254712345678'};
+ assert.equal((await call('/api/orders','POST',orderBody,{Origin:root})).r.status,401);
+ assert.equal((await call('/api/orders','POST',orderBody,seller)).r.status,400);
+ const placed=await call('/api/orders','POST',orderBody,buyer);assert.equal(placed.r.status,201,JSON.stringify(placed.value));const orderId=placed.value.id;
+ const sellerOrders=await call('/api/orders','GET',undefined,seller);assert.equal(sellerOrders.value.orders.find(o=>o.id===orderId).subtotalKes,5000);
+ assert.equal((await call('/api/orders','GET',undefined,stranger)).value.orders.length,0);
+ assert.equal((await call('/api/orders','PATCH',{id:orderId,status:'confirmed'},buyer)).r.status,409);
+ assert.equal((await call('/api/orders','PATCH',{id:orderId,status:'confirmed'},seller)).r.status,200);
+ assert.equal((await call('/api/orders','PATCH',{id:orderId,status:'completed'},seller)).r.status,200);
+ assert.equal((await call('/api/orders','GET',undefined,buyer)).value.orders.find(o=>o.id===orderId).status,'completed');
+ assert.equal((await call('/api/portfolio','POST',{profile:checkoutProfile,action:'publish'},seller)).r.status,200);
+
  const brief={buyerName:'Office buyer',title:'Office plant plan',outcome:'Create a plant plan',criteria:'Five plants and care notes',location:'Nairobi',skills:['Plant styling'],deadline:new Date(Date.now()+86400000).toISOString().slice(0,10),budgetUsd:'60',milestones:[{title:'Booking',criteria:'Reserve the consultation',usdPrice:'20',kind:'upfront'},{title:'Plant plan',criteria:'Five plants and care notes',usdPrice:'40',kind:'delivery'}]};
  assert.equal((await call('/api/opportunities','POST',brief,{Origin:root})).r.status,401);
  assert.equal((await call('/api/opportunities','POST',brief,otherIdentity)).r.status,403);
