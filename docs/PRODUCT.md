@@ -8,11 +8,11 @@ Pawak is a personal business platform for independent professionals. Each user g
 2. Support direct sales and client enquiries, using transparent prices and payment details.
 3. Build professional reputation through trustworthy completed-work evidence and verified customer reviews.
 
-Product listings, automated M-Pesa checkout and verified reviews are future work; they are not presented as available features. Every new feature should save time, help users earn or establish trust.
+Product listings and direct order requests are available; automated M-Pesa checkout and verified reviews remain future work. See [storefront guide](STOREFRONT.md). Every new feature should save time, help users earn or establish trust.
 
 ## Two paths to work
 
-A professional publishes a pitch, up to three offers, project evidence and a
+A professional publishes a pitch, up to twelve product or service listings, project evidence and a
 contact path. A visitor can enquire, pay a USD-priced Flash offer, or tip using
 the published receiving details. Printed QR cards keep the same published URL.
 
@@ -28,7 +28,7 @@ Flash's PAID status confirms payment. A small bounty is simply one milestone.
 
 There is one account for hiring and earning, one opportunity board and one My work
 page. The pitch editor keeps four steps: Your pitch, Your offers, Proof & contact,
-Review & publish. Offers have title, description and optional Price (USD).
+Review & publish. Offers have title, description and optional Price (KSh) and Price (USD).
 The duplicate free-text price entry and separate experience/education forms were
 removed. Existing background records can be reviewed or removed; projects and
 HTTPS evidence links remain the path for new proof.

@@ -1,6 +1,6 @@
 # Pawak
 
-Pawak is a personal business platform for independent professionals. Create a shareable business page, demonstrate your work, advertise services and rates, and transact directly with clients. The existing MVP supports portfolios, direct enquiries, Lightning invoices, payment details, and milestone-based work requests. Product sales and verified reviews are planned, not yet implemented.
+Pawak is a personal business platform for independent professionals. Create a shareable business page, demonstrate your work, advertise services and rates, and transact directly with clients. The existing MVP supports portfolios, direct enquiries, Lightning invoices, payment details, and milestone-based work requests. Product and service listings support direct order requests; payments are arranged with the seller. Verified reviews and automated M-Pesa checkout remain planned. See [storefront guide](docs/STOREFRONT.md).
 
 Built by **Viola Kipkorir**. Originally launched as Taste Folio for the Satoshi Sister Circle Sovereign Stack Hackathon. Pawak is its next product chapter.
 

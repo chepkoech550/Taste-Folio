@@ -15,3 +15,7 @@ export const nostrIdentities=sqliteTable('nostr_identities',{
 export const nostrChallenges=sqliteTable('nostr_challenges',{
  id:text('id').primaryKey().notNull(),userId:text('user_id').notNull(),pubkey:text('pubkey').notNull(),nonce:text('nonce').notNull(),expiresAt:integer('expires_at').notNull(),used:integer('used').notNull().default(0)
 });
+
+export const storefrontOrders=sqliteTable('storefront_orders',{
+ id:text('id').primaryKey().notNull(),buyerId:text('buyer_id').notNull(),sellerId:text('seller_id').notNull(),record:text('record').notNull(),status:text('status').notNull().default('pending'),createdAt:text('created_at').notNull(),updatedAt:text('updated_at').notNull()
+},table=>[index('storefront_orders_buyer').on(table.buyerId,table.createdAt),index('storefront_orders_seller').on(table.sellerId,table.createdAt)]);
