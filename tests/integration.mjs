@@ -174,7 +174,7 @@ try{
  const buyer={...otherIdentity,Origin:root},seller={...identity,Origin:root},stranger={Cookie:'__Host-tf-access=qa-stranger',Origin:root};
  const product={id:'plant-product',title:'Potted ZZ plant',description:'A healthy plant in a pot.',price:'',kind:'product',kesPrice:'2500'};
  assert.equal((await call('/api/portfolio','POST',{profile:{...checkoutProfile,offers:[...checkoutProfile.offers,product]},action:'publish'},seller)).r.status,200);
- const orderBody={slug,offerId:product.id,quantity:2,note:'Delivery in Ruiru',phone:'254712345678'};
+ const orderBody={slug:checkoutSlug,offerId:product.id,quantity:2,note:'Delivery in Ruiru',phone:'254712345678'};
  assert.equal((await call('/api/orders','POST',orderBody,{Origin:root})).r.status,401);
  assert.equal((await call('/api/orders','POST',orderBody,seller)).r.status,400);
  const placed=await call('/api/orders','POST',orderBody,buyer);assert.equal(placed.r.status,201,JSON.stringify(placed.value));const orderId=placed.value.id;
